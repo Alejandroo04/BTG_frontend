@@ -1,0 +1,12 @@
+node_modules
+dist
+.git
+.gitignore
+*.log
+coverage
+tmp
+Dockerfile
+README.md
+.vscode
+/.idea
+src/test.ts

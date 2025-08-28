@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: btg-frontend:ci-test
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    environment:
+      # When running together with the backend compose, point to the backend service by name
+      - API_BASE_URL=http://btg-app:8000
+    networks:
+      - btg-network
+
+networks:
+  btg-network:
+    external: true
